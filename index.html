@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting v1.4.1</title>
+<title>builder-key-setting v1.4.3</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -27,7 +27,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.4.1 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.4.3 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디로 로그인 → PAT 확인 → Gemini 선택 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -41,6 +41,8 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <h2>1단계 · 구글 로그인 + 가입 요청</h2>
 <div class="hint">공유 아이디로 로그인하면 이메일만 가져옵니다. 비밀번호를 따로 만들지 않습니다. 가입 요청은 Apps Script request로만 보내며, 토큰은 절대 보내지 않습니다.</div>
 <div id="gsiBtn"></div>
+<button class="btn btn-gray" id="googleSwitchBtn" type="button">다른 계정으로 로그인 / 로그아웃 후 다시 로그인</button>
+<div class="hint" id="googleSwitchMsg">다른 계정으로 바꾸려면 위 버튼을 누른 뒤 구글 로그인 버튼을 다시 눌러 계정을 선택해 주세요.</div>
 <label>이메일 (로그인 후 자동 입력, 안 되면 직접 입력)</label>
 <input id="emailInput" type="email" placeholder="aaa@gmail.com" autocomplete="email">
 <label>이름 (관리앱에서 보여줄 이름)</label>
@@ -149,10 +151,35 @@ function onGoogleCredential(res){
     }
   }catch(e){ $('requestMsg').innerHTML = '<span class="err">구글 로그인 응답을 읽지 못했습니다. 이메일을 직접 입력하여 진행해 주세요.</span>'; }
 }
+function switchGoogleAccount(){
+  var prevEmail = state.email || ($('emailInput').value||'').trim();
+  state.email = '';
+  if($('emailInput')) $('emailInput').value = '';
+  try{
+    if(window.google && google.accounts && google.accounts.id){
+      google.accounts.id.disableAutoSelect();
+      if(prevEmail){
+        try{ google.accounts.id.revoke(prevEmail, function(){ }); }catch(e){}
+      }
+      // 버튼 다시 그리기 + 계정 선택창 띄우기
+      try{
+        var b = $('gsiBtn'); if(b) b.innerHTML = '';
+        google.accounts.id.initialize({ client_id: SHARED_CLIENT_ID, callback: onGoogleCredential, auto_select: false });
+        var _w2 = $('gsiBtn') ? $('gsiBtn').clientWidth : 280; _w2 = Math.max(200, Math.min(320, _w2 || 280));
+        google.accounts.id.renderButton($('gsiBtn'), { theme:'outline', size:'large', width: _w2 });
+      }catch(e){}
+      try{ google.accounts.id.prompt(); }catch(e){}
+    }
+  }catch(e){}
+  $('requestMsg').innerHTML = '<span class="ok">이전 계정 선택을 지웠습니다. 위 구글 로그인 버튼을 다시 눌러 다른 계정을 선택해 주세요.</span>';
+  $('googleSwitchMsg').innerHTML = '그래도 이전 계정만 뜨면 브라우저에서 accounts.google.com에 들어가 로그아웃한 뒤 다시 시도해 주세요. 이메일은 직접 입력해도 가입 요청이 됩니다.';
+}
+if($('googleSwitchBtn')) $('googleSwitchBtn').addEventListener('click', switchGoogleAccount);
+
 window.onload = function(){
   try{
     if(window.google && google.accounts && google.accounts.id){
-      google.accounts.id.initialize({ client_id: SHARED_CLIENT_ID, callback: onGoogleCredential });
+      google.accounts.id.initialize({ client_id: SHARED_CLIENT_ID, callback: onGoogleCredential, auto_select: false });
       var _w = $('gsiBtn') ? $('gsiBtn').clientWidth : 280; _w = Math.max(200, Math.min(320, _w || 280));
       google.accounts.id.renderButton($('gsiBtn'), { theme:'outline', size:'large', width: _w });
     }
@@ -204,7 +231,7 @@ $('deviceStartBtn').addEventListener('click', async function(){
   }
   $('deviceMsg').textContent='깃허브에 코드를 요청하는 중입니다... (Apps Script를 거쳐 요청합니다)';
   try{
-    var appsUrl = getAppsScriptUrl();
+    var appsUrl = SCRIPT_URL;
   var res = await fetch(appsUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_code', client_id: GITHUB_OAUTH_CLIENT_ID, scope:'repo,delete_repo'})});
     var data=await res.json();
     if(!data.device_code || !data.user_code){ $('deviceMsg').innerHTML='<span class="err">코드 요청에 실패했습니다. 브라우저 차단일 수 있습니다. 아래 수동 PAT로 진행해 주세요.</span>'; return; }
@@ -218,7 +245,7 @@ $('deviceStartBtn').addEventListener('click', async function(){
     devicePollTimer=setInterval(async function(){
       if(Date.now()-started>expires){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">시간이 초과되었습니다. 다시 연결하기를 눌러 주세요.</span>'; return; }
       try{
-        var appsUrl2 = getAppsScriptUrl();
+        var appsUrl2 = SCRIPT_URL;
   var r2 = await fetch(appsUrl2, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_token', client_id: GITHUB_OAUTH_CLIENT_ID, device_code: data.device_code})});
         var d2=await r2.json();
         if(d2.access_token){
