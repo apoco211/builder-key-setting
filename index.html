@@ -1,29 +1,9 @@
-<html lang="ko"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>자동세팅앱 v1.1</title>
-<script src="https://accounts.google.com/gsi/client" async="" defer=""></script>
+<title>자동세팅앱 v1.3</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 *{box-sizing:border-box} html,body{overflow-x:hidden;max-width:100vw} body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#f6f7f9;color:#111;padding:14px}
 .wrap{max-width:560px;width:100%;margin:0 auto;overflow:hidden}
@@ -45,19 +25,19 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.1 <span class="badge">P1</span></h1>
-<div class="sub">공유 아이디로 로그인 → PAT 검증 → Gemini 선택 → 마지막 정리 텍스트 복사.<br>토큰은 이 폰 브라우저 안에서만 확인하고, URL·시트·카톡으로 안 보낸다. 이 페이지에 저장하지 않는다. 페이지를 닫으면 사라진다.</div>
+<h1>자동세팅앱 v1.3 <span class="badge">P1</span></h1>
+<div class="sub">공유 아이디로 로그인 → PAT 확인 → Gemini 선택 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
 <h2>0단계 · 어떻게 쓸지 선택</h2>
-<label><input type="radio" name="mode" value="shared" checked=""> 공유 주소로 쓸게요 (기본) — GOOGLE_CLIENT_ID 만들기 건너뜀, 마지막 텍스트 2줄</label>
-<label><input type="radio" name="mode" value="fork"> 포크해서 자기 주소로 쓸게요 — 자기 클라이언트 ID 만들기 단계 보임, 마지막 텍스트 3줄</label>
-<div class="hint" id="modeHint">공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인한다.</div>
+<label><input type="radio" name="mode" value="shared" checked> 공유 주소로 사용합니다 (기본) — GOOGLE_CLIENT_ID 만들기는 건너뛰고, 마지막 텍스트 2줄이 만들어집니다</label>
+<label><input type="radio" name="mode" value="fork"> 포크해서 본인 주소로 사용합니다 — 본인 클라이언트 ID 만들기 단계가 표시되고, 마지막 텍스트 3줄이 만들어집니다</label>
+<div class="hint" id="modeHint">공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인합니다.</div>
 </div>
 
 <div class="card">
 <h2>1단계 · 구글 로그인 + 가입 요청</h2>
-<div class="hint">공유 아이디로 로그인하면 이메일만 가져온다. 비번을 따로 만들지 않는다. 가입 요청은 Apps Script request로만 보내고, 토큰은 절대 안 보낸다.</div>
+<div class="hint">공유 아이디로 로그인하면 이메일만 가져옵니다. 비밀번호를 따로 만들지 않습니다. 가입 요청은 Apps Script request로만 보내며, 토큰은 절대 보내지 않습니다.</div>
 <div id="gsiBtn"></div>
 <label>이메일 (로그인 후 자동 입력, 안 되면 직접 입력)</label>
 <input id="emailInput" type="email" placeholder="aaa@gmail.com" autocomplete="email">
@@ -73,11 +53,11 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="card">
 <h2>2단계 · GitHub 연결 - 자동으로 받기</h2>
 <div class="hint" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;line-height:1.8">
-<b>자동으로 받는 법 (복사·붙여넣기 없음)</b><br>
+<b>자동으로 받는 법 (복사·붙여넣기 없음)</b><br><span style="color:#dc2626">⚠️ 이 토큰은 저장소를 삭제할 수 있는 권한을 포함합니다. 다른 사람과 공유하지 마세요. 삭제는 빌더에서 다시 한 번 확인한 후에 진행됩니다.</span><br>
 1. 아래 <b>깃허브 연결하기</b>를 누른다<br>
 2. 화면에 뜨는 8자리 코드를 복사한다<br>
 3. <b>github.com/device 열기</b>에서 코드 입력하고, 자기 깃허브 계정으로 로그인해서 승인한다<br>
-4. 그다음은 세팅앱이 알아서 토큰을 받아온다. 레포는 승인한 사람 계정에 만들어진다
+4. 그다음에는 세팅앱이 자동으로 토큰을 받아옵니다. 저장소는 승인하신 분의 계정에 만들어집니다
 </div>
 <button class="btn btn-green" id="deviceStartBtn">깃허브 연결하기 - 자동으로 받기</button>
 <div class="hint" id="deviceMsg"></div>
@@ -87,17 +67,17 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <a href="https://github.com/device" target="_blank" rel="noopener"><button type="button" class="btn btn-dark">github.com/device 열기</button></a>
 <div class="hint" id="devicePollMsg">승인 기다리는 중...</div>
 </div>
-<div class="hint" style="margin-top:10px">OAuth App Client ID가 아직 안 들어갔으면 자동 받기가 안 돼. 그땐 아래 수동으로 하면 돼.</div>
-<label>수동으로 할 때만 - GitHub PAT</label>
+<div class="hint" style="margin-top:10px">OAuth App Client ID가 아직 등록되지 않았다면 자동 받기를 사용할 수 없습니다. 아래 수동 방식으로 진행해 주세요.</div>
+<label>수동으로 할 때만 - GitHub PAT (지우기 포함, repo+delete_repo 체크해야 함)</label>
 <input id="patInput" type="password" placeholder="ghp_..." autocomplete="off">
-<a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=builder-a4u" target="_blank" rel="noopener">🔑 수동 PAT 만들기 (repo 스코프 미리 체크됨)</a>
-<button class="btn btn-gray" id="patCheckBtn">수동 PAT 검증</button>
+<a href="https://github.com/settings/tokens/new?scopes=repo,delete_repo&description=builder-a4u" target="_blank" rel="noopener">🔑 수동 PAT 만들기 (repo 스코프 미리 체크됨)</a>
+<button class="btn btn-gray" id="patCheckBtn">수동 PAT 확인</button>
 <div class="hint" id="patMsg"></div>
 </div>
 
 <div class="card hidden" id="clientCard">
 <h2>3단계 · 개인 클라이언트 ID (포크 모드만)</h2>
-<div class="hint">자기 주소로 쓸 때만 만든다. 공유 모드에서는 이 단계를 건너뛴다. 없애는 게 아니라 나중에 선택하는 분기다.</div>
+<div class="hint">본인 주소로 사용할 때만 만듭니다. 공유 모드에서는 이 단계를 건너뜁니다.</div>
 <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud 콘솔에서 클라이언트 ID 만들기</a>
 <label>GOOGLE_CLIENT_ID</label>
 <input id="clientIdInput" placeholder="...apps.googleusercontent.com" autocomplete="off">
@@ -106,8 +86,8 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 
 <div class="card">
 <h2>4단계 · Gemini API (선택)</h2>
-<div class="hint">AI를 안 쓰면 건너뛰어도 된다. 여기는 저장하지 않고 마지막 텍스트용으로만 모은다. 키는 자동 발급이 안 돼서, 아래 순서대로 직접 한 번만 만들면 된다.</div>
-<label><input type="checkbox" id="geminiSkip" checked=""> Gemini 안 쓸게요 (건너뛰기)</label>
+<div class="hint">AI를 사용하지 않으시면 건너뛰어도 됩니다. 이곳에는 저장하지 않고 마지막 텍스트용으로만 모읍니다. 키는 자동 발급이 되지 않으므로, 아래 순서대로 한 번만 직접 만들어 주세요.</div>
+<label><input type="checkbox" id="geminiSkip" checked> Gemini를 사용하지 않습니다 (건너뛰기)</label>
 <div id="geminiGuide" style="display:none">
 <div class="hint" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;line-height:1.8">
 <b>제미나이 API 키 만들기, 순서대로</b><br>
@@ -116,13 +96,13 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 3. 왼쪽이나 상단에서 <b>API 키 만들기 / Create API Key</b>를 누른다<br>
 4. <b>Create API key in new project</b>를 고른다 (프로젝트가 이미 있으면 그걸 골라도 돼)<br>
 5. 생긴 키 <b>AIza...</b>를 복사해서 아래 칸에 붙여넣는다<br>
-6. 아래 <b>키 확인</b>을 눌러서 확인됨이 뜨면 끝이다
+6. 아래 <b>키 확인</b>을 누르면 확인 완료가 표시됩니다
 </div>
 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><button type="button" class="btn btn-dark" style="margin-top:6px">AI Studio 열기 - API 키 만들기</button></a>
-<div class="small" style="margin-top:6px">키는 남한테 공유하면 안 돼. 유출되면 AI Studio에서 삭제하고 다시 만들어.</div>
+<div class="small" style="margin-top:6px">키는 다른 사람과 공유하지 마세요. 유출된 경우 AI Studio에서 삭제하고 다시 만들어 주세요.</div>
 </div>
 <label>Gemini API 키</label>
-<input id="geminiInput" type="password" placeholder="AIza..." autocomplete="off" disabled="">
+<input id="geminiInput" type="password" placeholder="AIza..." autocomplete="off" disabled>
 <button class="btn btn-gray" id="geminiCheckBtn" type="button" style="display:none">키 확인</button>
 <div class="hint" id="geminiMsg"></div>
 </div>
@@ -130,7 +110,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="card">
 <h2>5단계 · 마지막 정리 텍스트</h2>
 <div class="hint">전체 복사 버튼 하나로 복사해서 빌더 설정 탭 일괄 파싱 칸에 붙여넣는다. 공유 모드는 2줄, 포크 모드는 3줄이다.</div>
-<textarea id="finalText" rows="5" readonly="" placeholder="위 단계를 마치면 여기에 정리된다."></textarea>
+<textarea id="finalText" rows="5" readonly placeholder="위 단계를 마치면 여기에 정리된다."></textarea>
 <button class="btn btn-green" id="buildBtn">마지막 텍스트 만들기</button>
 <button class="btn btn-dark" id="copyBtn">전체 복사</button>
 <button class="btn btn-red" id="clearBtn">복사 후 세팅앱에서 지우기</button>
@@ -142,7 +122,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <script>
 var SHARED_CLIENT_ID = '888946226553-slfvr63ei4trs1k9pibokscola24uhvl.apps.googleusercontent.com';
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec';
-var GITHUB_OAUTH_CLIENT_ID = 'YOUR_GITHUB_OAUTH_CLIENT_ID'; // 깃허브 OAuth App에서 만든 Client ID로 바꿔야 디바이스 플로우가 동작함. 안 바꾸면 아래 수동 PAT로 진행
+var GITHUB_OAUTH_CLIENT_ID = 'Ov23lidGkxxSo2EJkZAQ';
 var state = { email:'', name:'', pat:'', patUser:'', gemini:'', clientId:'', mode:'shared' };
 
 function $ (id){ return document.getElementById(id); }
@@ -151,8 +131,8 @@ function setMode(){
   state.mode = m;
   $('clientCard').classList.toggle('hidden', m !== 'fork');
   $('modeHint').textContent = m === 'shared'
-    ? '공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인한다.'
-    : '포크 모드: 자기 주소에서 쓸 때만 자기 클라이언트 ID를 만든다.';
+    ? '공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인합니다.'
+    : '포크 모드: 본인 주소에서 사용할 때만 본인 클라이언트 ID를 만듭니다.';
 }
 document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener('change', setMode); });
 
@@ -164,7 +144,7 @@ function onGoogleCredential(res){
       $('emailInput').value = state.email;
       $('requestMsg').innerHTML = '<span class="ok">✅ 구글 로그인됨: ' + state.email + '</span>';
     }
-  }catch(e){ $('requestMsg').innerHTML = '<span class="err">구글 로그인 응답을 읽지 못했다. 이메일 직접 입력으로 진행해.</span>'; }
+  }catch(e){ $('requestMsg').innerHTML = '<span class="err">구글 로그인 응답을 읽지 못했습니다. 이메일을 직접 입력하여 진행해 주세요.</span>'; }
 }
 window.onload = function(){
   try{
@@ -184,14 +164,14 @@ $('geminiSkip').addEventListener('change', function(){
 });
 $('geminiCheckBtn').addEventListener('click', async function(){
   var k=($('geminiInput').value||'').trim();
-  if(!k){ $('geminiMsg').innerHTML='<span class="err">키를 먼저 붙여넣어.</span>'; return; }
-  $('geminiMsg').textContent='구글에 직접 확인 중...';
+  if(!k){ $('geminiMsg').innerHTML='<span class="err">키를 먼저 붙여넣어 주세요.</span>'; return; }
+  $('geminiMsg').textContent='구글에 직접 확인 중입니다...';
   try{
     var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
-    if(r.ok){ $('geminiMsg').innerHTML='<span class="ok">✅ 키 확인됨. 마지막 텍스트에 들어간다.</span>'; }
-    else if(r.status===400||r.status===403){ $('geminiMsg').innerHTML='<span class="err">❌ 키가 맞지 않아 (400/403). AI Studio에서 다시 복사해봐.</span>'; }
-    else { $('geminiMsg').innerHTML='<span class="err">확인 실패: '+r.status+'</span>'; }
-  }catch(e){ $('geminiMsg').innerHTML='<span class="err">확인 중 오류: '+e.message+'</span>'; }
+    if(r.ok){ $('geminiMsg').innerHTML='<span class="ok">✅ 키가 확인되었습니다. 마지막 텍스트에 포함됩니다.</span>'; }
+    else if(r.status===400||r.status===403){ $('geminiMsg').innerHTML='<span class="err">❌ 키가 올바르지 않습니다 (400/403). AI Studio에서 다시 복사해 주세요.</span>'; }
+    else { $('geminiMsg').innerHTML='<span class="err">확인 실패했습니다: '+r.status+'</span>'; }
+  }catch(e){ $('geminiMsg').innerHTML='<span class="err">확인 중 오류가 발생했습니다: '+e.message+'</span>'; }
 });
 
 $('requestBtn').addEventListener('click', async function(){
@@ -199,79 +179,79 @@ $('requestBtn').addEventListener('click', async function(){
   var name = ($('nameInput').value||'').trim();
   var contact = ($('contactInput').value||'').trim();
   var url = SCRIPT_URL;
-  if(!email){ $('requestMsg').innerHTML = '<span class="err">이메일을 먼저 입력해.</span>'; return; }
+  if(!email){ $('requestMsg').innerHTML = '<span class="err">이메일을 먼저 입력해 주세요.</span>'; return; }
   state.email = email; state.name = name;
-  if(!url){ $('requestMsg').innerHTML = 'Apps Script 주소가 비어서 가입 요청을 건너뛴다. PAT 단계로 가도 된다.'; return; }
-  $('requestMsg').textContent = '가입 요청 보내는 중...';
+  if(!url){ $('requestMsg').innerHTML = 'Apps Script 주소가 비어 있어 가입 요청을 건너뜁니다. PAT 단계로 진행해 주세요.'; return; }
+  $('requestMsg').textContent = '가입 요청을 보내는 중입니다...';
   try{
     var res = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'request', email:email, name:name, contact:contact }) });
     var txt = await res.text();
-    $('requestMsg').innerHTML = '<span class="ok">✅ 가입 요청 보냄. 관리자가 승인하면 빌더에서 들어갈 수 있다.</span><div class="small">' + txt.slice(0,120) + '</div>';
+    $('requestMsg').innerHTML = '<span class="ok">✅ 가입 요청을 보냈습니다. 관리자가 승인하면 빌더에서 들어갈 수 있습니다.</span><div class="small">' + txt.slice(0,120) + '</div>';
   }catch(e){
-    $('requestMsg').innerHTML = '<span class="err">가입 요청 실패: ' + e.message + ' — Apps Script request가 아직 준비 안 됐을 수 있다. PAT 단계로 가도 된다.</span>';
+    $('requestMsg').innerHTML = '<span class="err">가입 요청 실패했습니다: ' + e.message + ' — Apps Script request가 아직 준비 안 됐을 수 있다. PAT 단계로 가도 된다.</span>';
   }
 });
 
 var devicePollTimer=null;
 function stopDevicePoll(){ if(devicePollTimer){ clearInterval(devicePollTimer); devicePollTimer=null; } }
 $('deviceStartBtn').addEventListener('click', async function(){
-  if(!GITHUB_OAUTH_CLIENT_ID || GITHUB_OAUTH_CLIENT_ID==='YOUR_GITHUB_OAUTH_CLIENT_ID'){
-    $('deviceMsg').innerHTML='<span class="err">아직 OAuth App Client ID가 안 들어갔어. 관리자가 깃허브에서 OAuth App 만들고 Client ID를 세팅앱에 넣으면 자동 받기가 돼. 지금은 아래 수동 PAT로 해.</span>';
+  if(!GITHUB_OAUTH_CLIENT_ID || GITHUB_OAUTH_CLIENT_ID==='Ov23lidGkxxSo2EJkZAQ'){
+    $('deviceMsg').innerHTML='<span class="err">아직 OAuth App Client ID가 등록되지 않았습니다. 관리자가 깃허브에서 OAuth App을 만들고 Client ID를 세팅앱에 등록하면 자동 받기를 사용할 수 있습니다. 지금은 아래 수동 PAT로 진행해 주세요.</span>';
     return;
   }
-  $('deviceMsg').textContent='깃허브에 코드 요청 중...';
+  $('deviceMsg').textContent='깃허브에 코드를 요청하는 중입니다...';
   try{
-    var res=await fetch('https://github.com/login/device/code', {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify({client_id: GITHUB_OAUTH_CLIENT_ID, scope: 'repo'})});
+    var res=await fetch('https://github.com/login/device/code', {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify({client_id: GITHUB_OAUTH_CLIENT_ID, scope: 'repo,delete_repo'})});
     var data=await res.json();
-    if(!data.device_code || !data.user_code){ $('deviceMsg').innerHTML='<span class="err">코드 요청 실패. 수동 PAT로 해.</span>'; return; }
+    if(!data.device_code || !data.user_code){ $('deviceMsg').innerHTML='<span class="err">코드 요청에 실패했습니다. 수동 PAT로 진행해 주세요.</span>'; return; }
     $('deviceCode').textContent=data.user_code;
     $('deviceBox').style.display='block';
-    $('devicePollMsg').textContent='승인 기다리는 중... github.com/device에서 코드 입력하고 승인해.';
+    $('devicePollMsg').textContent='승인을 기다리는 중입니다. github.com/device에서 코드를 입력하고 승인해 주세요.';
     stopDevicePoll();
     var interval=(data.interval||5)*1000;
     var started=Date.now();
     var expires=(data.expires_in||900)*1000;
     devicePollTimer=setInterval(async function(){
-      if(Date.now()-started>expires){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">시간 초과. 다시 연결하기 눌러.</span>'; return; }
+      if(Date.now()-started>expires){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">시간이 초과되었습니다. 다시 연결하기를 눌러 주세요.</span>'; return; }
       try{
         var r2=await fetch('https://github.com/login/oauth/access_token', {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify({client_id: GITHUB_OAUTH_CLIENT_ID, device_code: data.device_code, grant_type: 'urn:ietf:params:oauth:grant-type:device_code'})});
         var d2=await r2.json();
         if(d2.access_token){
           stopDevicePoll();
           state.pat=d2.access_token;
-          $('devicePollMsg').innerHTML='<span class="ok">✅ 토큰 자동 수령됨. 확인 중...</span>';
+          $('devicePollMsg').innerHTML='<span class="ok">✅ 토큰을 자동으로 받았습니다. 확인 중입니다...</span>';
           try{
             var ur=await fetch('https://api.github.com/user', {headers:{'Authorization':'Bearer '+d2.access_token,'Accept':'application/vnd.github+json'}});
             var ud=await ur.json();
             state.patUser=ud.login||'';
-            $('deviceMsg').innerHTML='<span class="ok">✅ 깃허브 연결됨: @'+state.patUser+' (이 사람 계정에 레포가 만들어져)</span>';
-            $('devicePollMsg').innerHTML='<span class="ok">✅ 완료. 5단계에서 마지막 텍스트 만들기 누르면 돼.</span>';
-          }catch(e){ $('deviceMsg').innerHTML='<span class="ok">✅ 토큰 자동 수령됨.</span>'; }
+            $('deviceMsg').innerHTML='<span class="ok">✅ 깃허브 연결 완료: @'+state.patUser+' (승인하신 분의 계정에 저장소가 만들어집니다)</span>';
+            $('devicePollMsg').innerHTML='<span class="ok">✅ 완료되었습니다. 5단계에서 마지막 텍스트 만들기를 눌러 주세요.</span>';
+          }catch(e){ $('deviceMsg').innerHTML='<span class="ok">✅ 토큰을 자동으로 받았습니다.</span>'; }
           return;
         }
         if(d2.error==='authorization_pending'){ return; }
         if(d2.error==='slow_down'){ return; }
-        if(d2.error){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">실패: '+d2.error+'. 다시 연결하기 눌러.</span>'; }
+        if(d2.error){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">실패했습니다: '+d2.error+'. 다시 연결하기를 눌러 주세요.</span>'; }
       }catch(e){ /* 다음 폴링에서 다시 */ }
     }, interval);
   }catch(e){
-    $('deviceMsg').innerHTML='<span class="err">코드 요청 실패: '+e.message+' - 수동 PAT로 해.</span>';
+    $('deviceMsg').innerHTML='<span class="err">코드 요청 실패했습니다: '+e.message+' - 수동 PAT로 진행해 주세요.</span>';
   }
 });
 $('patCheckBtn').addEventListener('click', async function(){
   var pat = ($('patInput').value||'').trim();
-  if(!pat){ $('patMsg').innerHTML = '<span class="err">PAT를 붙여넣어.</span>'; return; }
-  $('patMsg').textContent = 'GitHub에 직접 확인 중... (이 PAT는 폰 밖 서버로 안 보낸다)';
+  if(!pat){ $('patMsg').innerHTML = '<span class="err">PAT를 붙여넣어 주세요.</span>'; return; }
+  $('patMsg').textContent = 'GitHub에 직접 확인 중입니다. (이 PAT는 기기 밖 서버로 보내지 않습니다)';
   try{
     var res = await fetch('https://api.github.com/user', { headers:{ 'Authorization':'Bearer ' + pat, 'Accept':'application/vnd.github+json' } });
-    if(res.status === 401){ $('patMsg').innerHTML = '<span class="err">❌ PAT 만료·무효 (401) — 설정 탭에서 재발급 필요</span>'; return; }
-    if(res.status === 403){ $('patMsg').innerHTML = '<span class="err">❌ PAT 스코프 빠짐 (403) — PAT 만들 때 repo 체크하고 재발급</span>'; return; }
-    if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패: ' + res.status + '</span>'; return; }
+    if(res.status === 401){ $('patMsg').innerHTML = '<span class="err">❌ PAT가 만료되었거나 유효하지 않습니다 (401) — 설정 탭에서 재발급이 필요합니다</span>'; return; }
+    if(res.status === 403){ $('patMsg').innerHTML = '<span class="err">❌ PAT 권한이 부족합니다 (403) — PAT를 만들 때 repo를 선택하고 재발급해 주세요</span>'; return; }
+    if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패했습니다: ' + res.status + '</span>'; return; }
     var data = await res.json();
     state.pat = pat; state.patUser = data.login || '';
-    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인됨: @' + state.patUser + '</span>';
+    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + '</span>';
   }catch(e){
-    $('patMsg').innerHTML = '<span class="err">확인 중 오류: ' + e.message + '</span>';
+    $('patMsg').innerHTML = '<span class="err">확인 중 오류가 발생했습니다: ' + e.message + '</span>';
   }
 });
 
@@ -282,35 +262,34 @@ $('buildBtn').addEventListener('click', function(){
   state.gemini = gemini;
   var clientId = ($('clientIdInput').value||'').trim();
   state.clientId = clientId;
-  if(!state.pat){ $('copyMsg').innerHTML = '<span class="err">PAT가 없다. 2단계에서 PAT를 먼저 넣어.</span>'; return; }
+  if(!state.pat){ $('copyMsg').innerHTML = '<span class="err">PAT가 없습니다. 2단계에서 PAT를 먼저 입력해 주세요.</span>'; return; }
   var lines = ['GITHUB_PAT=' + state.pat];
   if(state.mode === 'fork'){
-    if(!state.clientId){ $('copyMsg').innerHTML = '<span class="err">포크 모드인데 개인 클라이언트 ID가 없다.</span>'; return; }
+    if(!state.clientId){ $('copyMsg').innerHTML = '<span class="err">포크 모드에서는 개인 클라이언트 ID가 필요합니다.</span>'; return; }
     lines.push('GOOGLE_CLIENT_ID=' + state.clientId);
   }
   if(state.gemini) lines.push('GEMINI_API_KEY=' + state.gemini);
   $('finalText').value = lines.join('\n');
   $('copyMsg').innerHTML = state.mode === 'shared'
-    ? '공유 모드 2줄 완성 (GOOGLE_CLIENT_ID 줄 없음). 전체 복사 후 빌더에 붙여넣어.'
-    : '포크 모드 완성. 전체 복사 후 빌더에 붙여넣어.';
+    ? '공유 모드 2줄이 완성되었습니다 (GOOGLE_CLIENT_ID 줄 없음). 전체 복사 후 빌더에 붙여넣어 주세요.'
+    : '포크 모드가 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.';
 });
 
 $('copyBtn').addEventListener('click', async function(){
   var txt = $('finalText').value;
-  if(!txt){ $('copyMsg').innerHTML = '<span class="err">먼저 [마지막 텍스트 만들기]를 눌러.</span>'; return; }
-  try{ await navigator.clipboard.writeText(txt); $('copyMsg').innerHTML = '<span class="ok">✅ 복사됨. 빌더 설정 탭 일괄 파싱 칸에 붙여넣고, 아래 [지우기]로 이 페이지에서 지워.</span>'; }
+  if(!txt){ $('copyMsg').innerHTML = '<span class="err">먼저 [마지막 텍스트 만들기]를 눌러 주세요.</span>'; return; }
+  try{ await navigator.clipboard.writeText(txt); $('copyMsg').innerHTML = '<span class="ok">✅ 복사되었습니다. 빌더 설정 탭 일괄 파싱 칸에 붙여넣고, 아래 [지우기]로 이 페이지에서 지워 주세요.</span>'; }
   catch(e){
     $('finalText').select(); document.execCommand('copy');
-    $('copyMsg').innerHTML = '<span class="ok">✅ 복사 시도함. 빌더에 붙여넣고 아래 [지우기]로 지워.</span>';
+    $('copyMsg').innerHTML = '<span class="ok">✅ 복사를 시도했습니다. 빌더에 붙여넣고 아래 [지우기]로 지워 주세요.</span>';
   }
 });
 
 $('clearBtn').addEventListener('click', function(){
   state.pat=''; state.gemini=''; state.clientId='';
   $('patInput').value=''; $('geminiInput').value=''; $('clientIdInput').value=''; $('finalText').value='';
-  $('patMsg').textContent=''; $('deviceMsg').textContent=''; $('deviceBox').style.display='none'; stopDevicePoll(); $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰 지움. 페이지를 닫으면 나머지도 사라진다.</span>';
+  $('patMsg').textContent=''; $('deviceMsg').textContent=''; $('deviceBox').style.display='none'; stopDevicePoll(); $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰을 지웠습니다. 페이지를 닫으면 나머지 정보도 사라집니다.</span>';
 });
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-
-</body></html>
+</body>
+</html>
