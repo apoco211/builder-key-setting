@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting v1.4.9</title>
+<title>builder-key-setting v1.5.0</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -27,7 +27,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.4.9 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.5.0 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디(빌더 로그인용) → 깃허브 본인 계정 확인 → PAT 확인 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -75,7 +75,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div id="deviceBox" style="display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-top:8px">
 <div style="font-size:22px;font-weight:900;letter-spacing:3px;text-align:center" id="deviceCode">---- ----</div>
 <div class="small" style="text-align:center">이 코드는 임시 승인 코드입니다. PAT가 아닙니다. 아래 버튼으로 열린 페이지에 입력하면, 깃허브가 세팅앱에 토큰을 줍니다. 열린 페이지에서 본인 깃허브 계정으로 로그인해야 합니다.</div>
-<a href="https://github.com/login/device" target="_blank" rel="noopener"><button type="button" class="btn btn-dark">github.com/login/device 열기</button></a>
+<a href="https://github.com/login/device" target="_blank" rel="noopener"><button type="button" class="btn btn-dark">【entity-github¦canonical_name=GitHub】.com/login/device 열기</button></a>
 <div class="hint" id="devicePollMsg">승인 기다리는 중...</div>
 </div>
 <div class="hint" style="margin-top:10px">자동 받기를 사용할 수 없으면 아래 수동 방식으로 진행해 주세요.</div>
@@ -90,7 +90,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="card hidden" id="clientCard">
 <h2>3단계 · 개인 클라이언트 ID (포크 모드만)</h2>
 <div class="hint">본인 주소로 사용할 때만 만듭니다. 공유 모드에서는 이 단계를 건너뜁니다.</div>
-<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud 콘솔에서 클라이언트 ID 만들기</a>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">【entity-Google Cloud¦canonical_name=Google Cloud】 콘솔에서 클라이언트 ID 만들기</a>
 <label>GOOGLE_CLIENT_ID</label>
 <input id="clientIdInput" placeholder="...apps.googleusercontent.com" autocomplete="off">
 <div class="hint">승인된 JavaScript 원본에 본인 주소(origin만, 경로 제외)를 입력해 주세요.</div>
@@ -168,7 +168,6 @@ function switchGoogleAccount(){
       if(prevEmail){
         try{ google.accounts.id.revoke(prevEmail, function(){ }); }catch(e){}
       }
-      // 버튼 다시 그리기 + 계정 선택창 띄우기
       try{
         var b = $('gsiBtn'); if(b) b.innerHTML = '';
         google.accounts.id.initialize({ client_id: SHARED_CLIENT_ID, callback: onGoogleCredential, auto_select: false });
@@ -240,7 +239,7 @@ $('deviceStartBtn').addEventListener('click', async function(){
   $('deviceMsg').textContent='깃허브에 코드를 요청하는 중입니다...';
   try{
     var appsUrl = SCRIPT_URL;
-  var res = await fetch(appsUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_code', client_id: GITHUB_OAUTH_CLIENT_ID, scope:'repo,delete_repo'})});
+  var res = await fetch(appsUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_code', client_id: GITHUB_OAUTH_CLIENT_ID, scope:'repo delete_repo'})});
     var data=await res.json();
     if(!data.device_code || !data.user_code){ $('deviceMsg').innerHTML='<span class="err">코드 요청에 실패했습니다. 잠시 뒤 다시 시도해 주시고, 계속 안 되면 아래 수동 PAT로 진행해 주세요.</span>'; return; }
     lastDeviceCode=data.device_code;
@@ -273,6 +272,8 @@ $('deviceStartBtn').addEventListener('click', async function(){
         }
         if(d2.error==='authorization_pending'){ return; }
         if(d2.error==='slow_down'){ return; }
+        if(d2.error==='transient_error'){ return; }
+        if(d2.error && (d2.error_description||'').indexOf('사용할 수 없는 주소')>=0){ return; }
         if(d2.error){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">실패했습니다: '+d2.error+'. 다시 연결하기를 눌러 주세요.</span>'; }
       }catch(e){ /* 다음 폴링에서 다시 */ }
     }, interval);
@@ -297,7 +298,6 @@ $('patCheckBtn').addEventListener('click', async function(){
   }
 });
 
-
 function buildFinalText(){
   var pat2 = ($('patInput').value||'').trim();
   if(pat2) state.pat = pat2;
@@ -319,7 +319,6 @@ function buildFinalText(){
 $('buildBtn').addEventListener('click', async function(){
   var pat = ($('patInput').value||'').trim();
   if(pat) state.pat = pat;
-  // 깃허브에서 승인했는데 아직 토큰이 안 들어온 경우, 여기서 한 번 더 직접 확인합니다
   if(!state.pat && lastDeviceCode){
     $('copyMsg').innerHTML = '토큰을 다시 확인하는 중입니다. 잠시만 기다려 주세요...';
     try{
