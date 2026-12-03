@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting v1.5.0</title>
+<title>builder-key-setting v1.5.1</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -27,7 +27,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.5.0 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.5.1 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디(빌더 로그인용) → 깃허브 본인 계정 확인 → PAT 확인 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -66,16 +66,16 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="hint" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;line-height:1.8">
 <b>자동으로 받는 법 (복사·붙여넣기 없음)</b><br><span style="color:#dc2626">⚠️ 이 토큰은 저장소를 삭제할 수 있는 권한을 포함합니다. 다른 사람과 공유하지 마세요. 삭제는 빌더에서 다시 한 번 확인한 후에 진행됩니다.</span><br>
 1. 아래 <b>깃허브 연결하기</b>를 눌러 주세요. 임시 승인 코드가 뜹니다.<br>
-2. 화면에 뜨는 8자리 코드를 복사해 주세요<br>
-3. <b>github.com/login/device 열기</b>에서 <b>본인 깃허브 계정</b>으로 로그인하고 코드를 입력해 승인해 주세요. 강사 계정이 아닙니다.<br>
-4. 그다음에는 세팅앱이 자동으로 토큰을 받아옵니다. 저장소는 본인 계정에 만들어집니다.
+2. 화면에 뜨는 8자리 코드를 확인해 주세요.<br>
+3. <b>GitHub.com/login/device 열기</b>에서 <b>본인 깃허브 계정</b>으로 로그인하고 코드를 입력해 승인해 주세요. 강사 계정이 아닙니다.<br>
+4. 승인이 끝나면 아래 <b>5단계 '마지막 정리 텍스트' 칸</b>에 자동으로 만들어집니다. 저장소는 본인 계정에 만들어집니다.
 </div>
 <button class="btn btn-green" id="deviceStartBtn">깃허브 연결하기 - 자동으로 받기</button>
 <div class="hint" id="deviceMsg"></div>
 <div id="deviceBox" style="display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-top:8px">
 <div style="font-size:22px;font-weight:900;letter-spacing:3px;text-align:center" id="deviceCode">---- ----</div>
 <div class="small" style="text-align:center">이 코드는 임시 승인 코드입니다. PAT가 아닙니다. 아래 버튼으로 열린 페이지에 입력하면, 깃허브가 세팅앱에 토큰을 줍니다. 열린 페이지에서 본인 깃허브 계정으로 로그인해야 합니다.</div>
-<a href="https://github.com/login/device" target="_blank" rel="noopener"><button type="button" class="btn btn-dark">【entity-github¦canonical_name=GitHub】.com/login/device 열기</button></a>
+<a href="https://github.com/login/device" target="_blank" rel="noopener"><button type="button" class="btn btn-dark">GitHub.com/login/device 열기</button></a>
 <div class="hint" id="devicePollMsg">승인 기다리는 중...</div>
 </div>
 <div class="hint" style="margin-top:10px">자동 받기를 사용할 수 없으면 아래 수동 방식으로 진행해 주세요.</div>
@@ -90,7 +90,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="card hidden" id="clientCard">
 <h2>3단계 · 개인 클라이언트 ID (포크 모드만)</h2>
 <div class="hint">본인 주소로 사용할 때만 만듭니다. 공유 모드에서는 이 단계를 건너뜁니다.</div>
-<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">【entity-Google Cloud¦canonical_name=Google Cloud】 콘솔에서 클라이언트 ID 만들기</a>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud 콘솔에서 클라이언트 ID 만들기</a>
 <label>GOOGLE_CLIENT_ID</label>
 <input id="clientIdInput" placeholder="...apps.googleusercontent.com" autocomplete="off">
 <div class="hint">승인된 JavaScript 원본에 본인 주소(origin만, 경로 제외)를 입력해 주세요.</div>
@@ -121,7 +121,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 
 <div class="card">
 <h2>5단계 · 마지막 정리 텍스트</h2>
-<div class="hint">전체 복사 버튼 하나로 복사해서 빌더 설정 탭 일괄 파싱 칸에 붙여넣는다. 공유 모드는 2줄, 포크 모드는 3줄이다.</div>
+<div class="hint">토큰이 받아지면 아래 상자에 <b>GITHUB_PAT=...</b> 형태로 만들어집니다. 전체 복사 버튼 하나로 복사해서 빌더 설정 탭 일괄 파싱 칸에 붙여넣으세요.</div>
 <textarea id="finalText" rows="5" readonly placeholder="위 단계를 마치면 여기에 정리됩니다."></textarea>
 <button class="btn btn-green" id="buildBtn">마지막 텍스트 만들기</button>
 <button class="btn btn-dark" id="copyBtn">전체 복사</button>
@@ -137,7 +137,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeT
 var GITHUB_OAUTH_CLIENT_ID = 'Ov23lidGkxxSo2EJkZAQ';
 var state = { email:'', name:'', pat:'', patUser:'', gemini:'', clientId:'', mode:'shared' };
 
-function $ (id){ return document.getElementById(id); }
+function $(id){ return document.getElementById(id); }
 function setMode(){
   var m = document.querySelector('input[name="mode"]:checked').value;
   state.mode = m;
@@ -158,6 +158,7 @@ function onGoogleCredential(res){
     }
   }catch(e){ $('requestMsg').innerHTML = '<span class="err">구글 로그인 응답을 읽지 못했습니다. 이메일을 직접 입력하여 진행해 주세요.</span>'; }
 }
+
 function switchGoogleAccount(){
   var prevEmail = state.email || ($('emailInput').value||'').trim();
   state.email = '';
@@ -198,6 +199,7 @@ $('geminiSkip').addEventListener('change', function(){
   var cb=$('geminiCheckBtn'); if(cb) cb.style.display = this.checked ? 'none' : 'block';
   if(this.checked){ $('geminiInput').value=''; $('geminiMsg').textContent=''; }
 });
+
 $('geminiCheckBtn').addEventListener('click', async function(){
   var k=($('geminiInput').value||'').trim();
   if(!k){ $('geminiMsg').innerHTML='<span class="err">키를 먼저 붙여넣어 주세요.</span>'; return; }
@@ -231,6 +233,35 @@ $('requestBtn').addEventListener('click', async function(){
 var devicePollTimer=null;
 var lastDeviceCode='';
 function stopDevicePoll(){ if(devicePollTimer){ clearInterval(devicePollTimer); devicePollTimer=null; } }
+
+function buildFinalText(){
+  var pat2 = ($('patInput').value||'').trim();
+  if(pat2) state.pat = pat2;
+  var gemini2 = $('geminiSkip').checked ? '' : ($('geminiInput').value||'').trim();
+  state.gemini = gemini2;
+  var clientId2 = ($('clientIdInput').value||'').trim();
+  state.clientId = clientId2;
+  if(!state.pat){
+    $('copyMsg').innerHTML = '<span class="err">아직 깃허브 토큰이 없습니다. 2단계에 [깃허브 연결 완료]라고 떠 있는지 확인해 주세요.</span>';
+    $('finalText').value='';
+    return false;
+  }
+  var lines = ['GITHUB_PAT=' + state.pat];
+  if(state.mode === 'fork'){
+    if(!state.clientId){
+      $('copyMsg').innerHTML = '<span class="err">포크 모드에서는 개인 클라이언트 ID가 필요합니다.</span>';
+      return false;
+    }
+    lines.push('GOOGLE_CLIENT_ID=' + state.clientId);
+  }
+  if(state.gemini) lines.push('GEMINI_API_KEY=' + state.gemini);
+  $('finalText').value = lines.join('\n');
+  $('copyMsg').innerHTML = state.mode === 'shared'
+    ? '<span class="ok">✅ 공유 모드 2줄이 완성되었습니다. 아래 [전체 복사]를 눌러 빌더에 붙여넣어 주세요.</span>'
+    : '<span class="ok">✅ 포크 모드가 완성되었습니다. 아래 [전체 복사]를 눌러 빌더에 붙여넣어 주세요.</span>';
+  return true;
+}
+
 $('deviceStartBtn').addEventListener('click', async function(){
   if(!GITHUB_OAUTH_CLIENT_ID || GITHUB_OAUTH_CLIENT_ID==='YOUR_CLIENT_ID' || GITHUB_OAUTH_CLIENT_ID==='PUT_YOUR_CLIENT_ID_HERE'){
     $('deviceMsg').innerHTML='<span class="err">자동 받기를 사용할 수 없습니다. 아래 수동 PAT로 진행해 주세요.</span>';
@@ -238,49 +269,71 @@ $('deviceStartBtn').addEventListener('click', async function(){
   }
   $('deviceMsg').textContent='깃허브에 코드를 요청하는 중입니다...';
   try{
-    var appsUrl = SCRIPT_URL;
-  var res = await fetch(appsUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_code', client_id: GITHUB_OAUTH_CLIENT_ID, scope:'repo delete_repo'})});
-    var data=await res.json();
-    if(!data.device_code || !data.user_code){ $('deviceMsg').innerHTML='<span class="err">코드 요청에 실패했습니다. 잠시 뒤 다시 시도해 주시고, 계속 안 되면 아래 수동 PAT로 진행해 주세요.</span>'; return; }
-    lastDeviceCode=data.device_code;
-    $('deviceCode').textContent=data.user_code;
-    $('deviceBox').style.display='block';
-    $('devicePollMsg').textContent='승인을 기다리는 중입니다. github.com/login/device에서 코드를 입력하고 승인해 주세요.';
+    var res = await fetch(SCRIPT_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({action:'github_device_code', client_id: GITHUB_OAUTH_CLIENT_ID, scope:'repo delete_repo'})
+    });
+    var data = await res.json();
+    if(!data.device_code || !data.user_code){
+      $('deviceMsg').innerHTML='<span class="err">코드 요청에 실패했습니다: ' + (data.error || 'unknown') + (data.hint ? ' — ' + data.hint : '') + '</span>';
+      return;
+    }
+    lastDeviceCode = data.device_code;
+    $('deviceCode').textContent = data.user_code;
+    $('deviceBox').style.display = 'block';
+    $('devicePollMsg').textContent = '승인을 기다리는 중입니다. GitHub.com/login/device에서 코드를 입력하고 승인해 주세요.';
     stopDevicePoll();
-    var interval=(data.interval||5)*1000;
-    var started=Date.now();
-    var expires=(data.expires_in||900)*1000;
-    devicePollTimer=setInterval(async function(){
-      if(Date.now()-started>expires){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">시간이 초과되었습니다. 다시 연결하기를 눌러 주세요.</span>'; return; }
+    var interval = Math.max(3000, (data.interval || 5) * 1000);
+    var started = Date.now();
+    var expires = (data.expires_in || 900) * 1000;
+    devicePollTimer = setInterval(async function(){
+      if(Date.now() - started > expires){
+        stopDevicePoll();
+        $('devicePollMsg').innerHTML = '<span class="err">시간이 초과되었습니다. 다시 [깃허브 연결하기]를 눌러 주세요.</span>';
+        return;
+      }
       try{
-        var appsUrl2 = SCRIPT_URL;
-  var r2 = await fetch(appsUrl2, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_token', client_id: GITHUB_OAUTH_CLIENT_ID, device_code: data.device_code})});
-        var d2=await r2.json();
+        var r2 = await fetch(SCRIPT_URL, {
+          method:'POST',
+          headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify({action:'github_device_token', client_id: GITHUB_OAUTH_CLIENT_ID, device_code: data.device_code})
+        });
+        var d2 = await r2.json();
         if(d2.access_token){
           stopDevicePoll();
-          state.pat=d2.access_token;
-          $('devicePollMsg').innerHTML='<span class="ok">✅ 토큰을 자동으로 받았습니다. 확인 중입니다...</span>';
+          state.pat = d2.access_token;
+          $('devicePollMsg').innerHTML = '<span class="ok">✅ 토큰을 자동으로 받았습니다. 계정 정보를 확인 중입니다...</span>';
           try{
-            var ur=await fetch('https://api.github.com/user', {headers:{'Authorization':'Bearer '+d2.access_token,'Accept':'application/vnd.github+json'}});
-            var ud=await ur.json();
-            state.patUser=ud.login||'';
-            $('deviceMsg').innerHTML='<span class="ok">✅ 깃허브 연결 완료: @'+state.patUser+' (본인 계정에 저장소가 만들어집니다. 강사 계정이 아닙니다)</span>';
-            $('devicePollMsg').innerHTML='<span class="ok">✅ 완료되었습니다. 5단계에 마지막 텍스트가 자동으로 만들어졌습니다. [전체 복사]를 눌러 주세요.</span>';
+            var ur = await fetch('https://api.github.com/user', {
+              headers:{'Authorization':'Bearer ' + d2.access_token, 'Accept':'application/vnd.github+json'}
+            });
+            var ud = await ur.json();
+            state.patUser = ud.login || '';
+            $('deviceMsg').innerHTML = '<span class="ok">✅ 깃허브 연결 완료: @' + state.patUser + ' (본인 계정에 저장소가 만들어집니다)</span>';
+            $('devicePollMsg').innerHTML = '<span class="ok">✅ 완료되었습니다. 아래 5단계 상자에 자동으로 들어갔으니 [전체 복사]를 눌러 주세요.</span>';
             buildFinalText();
-          }catch(e){ $('deviceMsg').innerHTML='<span class="ok">✅ 토큰을 자동으로 받았습니다.</span>'; }
+          }catch(e){
+            $('deviceMsg').innerHTML = '<span class="ok">✅ 깃허브 연결 완료 (토큰 수신됨)</span>';
+            $('devicePollMsg').innerHTML = '<span class="ok">✅ 완료되었습니다. 아래 5단계 상자에 자동으로 들어갔으니 [전체 복사]를 눌러 주세요.</span>';
+            buildFinalText();
+          }
           return;
         }
-        if(d2.error==='authorization_pending'){ return; }
-        if(d2.error==='slow_down'){ return; }
-        if(d2.error==='transient_error'){ return; }
-        if(d2.error && (d2.error_description||'').indexOf('사용할 수 없는 주소')>=0){ return; }
-        if(d2.error){ stopDevicePoll(); $('devicePollMsg').innerHTML='<span class="err">실패했습니다: '+d2.error+'. 다시 연결하기를 눌러 주세요.</span>'; }
-      }catch(e){ /* 다음 폴링에서 다시 */ }
+        if(d2.error === 'authorization_pending' || d2.error === 'slow_down' || d2.error === 'transient_error'){
+          return;
+        }
+        if(d2.error){
+          stopDevicePoll();
+          $('devicePollMsg').innerHTML = '<span class="err">연결이 중단되었습니다 (' + d2.error + (d2.error_description ? ': ' + d2.error_description : '') + '). 다시 [깃허브 연결하기]를 눌러 주세요.</span>';
+        }
+      }catch(e){}
     }, interval);
   }catch(e){
-    $('deviceMsg').innerHTML='<span class="err">자동 받기 요청에 실패했습니다 ('+e.message+'). 잠시 뒤 다시 눌러 보시고, 계속 안 되면 아래 수동 PAT로도 진행할 수 있습니다.</span>';
+    $('deviceMsg').innerHTML = '<span class="err">자동 받기 요청에 실패했습니다 (' + e.message + '). 아래 수동 PAT로도 진행할 수 있습니다.</span>';
   }
 });
+
 $('patCheckBtn').addEventListener('click', async function(){
   var pat = ($('patInput').value||'').trim();
   if(!pat){ $('patMsg').innerHTML = '<span class="err">PAT를 붙여넣어 주세요.</span>'; return; }
@@ -292,63 +345,43 @@ $('patCheckBtn').addEventListener('click', async function(){
     if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패했습니다: ' + res.status + '</span>'; return; }
     var data = await res.json();
     state.pat = pat; state.patUser = data.login || '';
-    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + '</span>'; buildFinalText();
+    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + '</span>';
+    buildFinalText();
   }catch(e){
     $('patMsg').innerHTML = '<span class="err">확인 중 오류가 발생했습니다: ' + e.message + '</span>';
   }
 });
 
-function buildFinalText(){
-  var pat2 = ($('patInput').value||'').trim();
-  if(pat2) state.pat = pat2;
-  var gemini2 = $('geminiSkip').checked ? '' : ($('geminiInput').value||'').trim();
-  state.gemini = gemini2;
-  var clientId2 = ($('clientIdInput').value||'').trim();
-  state.clientId = clientId2;
-  if(!state.pat){ $('copyMsg').innerHTML = '<span class="err">아직 깃허브 토큰이 없습니다. 2단계에 [깃허브 연결 완료]라고 떠 있는지 확인해 주세요.</span>'; $('finalText').value=''; return false; }
-  var lines = ['GITHUB_PAT=' + state.pat];
-  if(state.mode === 'fork'){
-    if(!state.clientId){ $('copyMsg').innerHTML = '<span class="err">포크 모드에서는 개인 클라이언트 ID가 필요합니다.</span>'; return false; }
-    lines.push('GOOGLE_CLIENT_ID=' + state.clientId);
-  }
-  if(state.gemini) lines.push('GEMINI_API_KEY=' + state.gemini);
-  $('finalText').value = lines.join('\n');
-  $('copyMsg').innerHTML = state.mode === 'shared' ? '공유 모드 2줄이 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.' : '포크 모드가 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.';
-  return true;
-}
 $('buildBtn').addEventListener('click', async function(){
   var pat = ($('patInput').value||'').trim();
   if(pat) state.pat = pat;
   if(!state.pat && lastDeviceCode){
     $('copyMsg').innerHTML = '토큰을 다시 확인하는 중입니다. 잠시만 기다려 주세요...';
     try{
-      var r2 = await fetch(SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'github_device_token', client_id: GITHUB_OAUTH_CLIENT_ID, device_code: lastDeviceCode})});
+      var r2 = await fetch(SCRIPT_URL, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({action:'github_device_token', client_id: GITHUB_OAUTH_CLIENT_ID, device_code: lastDeviceCode})
+      });
       var d2 = await r2.json();
-      if(d2.access_token){ state.pat = d2.access_token; stopDevicePoll(); $('deviceMsg').innerHTML='<span class="ok">✅ 깃허브 연결 완료: 토큰을 받았습니다.</span>'; $('devicePollMsg').innerHTML='<span class="ok">✅ 완료되었습니다. 5단계에서 마지막 텍스트 만들기를 눌러 주세요.</span>'; }
+      if(d2.access_token){
+        state.pat = d2.access_token;
+        stopDevicePoll();
+        $('deviceMsg').innerHTML = '<span class="ok">✅ 깃허브 연결 완료: 토큰을 받았습니다.</span>';
+        $('devicePollMsg').innerHTML = '<span class="ok">✅ 완료되었습니다. 아래 5단계 상자에 자동으로 들어갔습니다.</span>';
+      }
     }catch(e){}
   }
-  var gemini = $('geminiSkip').checked ? '' : ($('geminiInput').value||'').trim();
-  state.gemini = gemini;
-  var clientId = ($('clientIdInput').value||'').trim();
-  state.clientId = clientId;
-  if(!state.pat){ $('copyMsg').innerHTML = '<span class="err">아직 깃허브 토큰이 없습니다. 2단계에 [깃허브 연결 완료]라고 떠 있는지 확인해 주세요. 안 떠 있으면 2단계에서 [깃허브 연결하기]를 다시 눌러 승인부터 다시 해 주세요. 수동 PAT가 있으면 2단계 PAT 칸에 붙여넣고 [수동 PAT 확인]을 눌러 주세요.</span>'; $('finalText').value=''; return; }
-  var lines = ['GITHUB_PAT=' + state.pat];
-  if(state.mode === 'fork'){
-    if(!state.clientId){ $('copyMsg').innerHTML = '<span class="err">포크 모드에서는 개인 클라이언트 ID가 필요합니다.</span>'; return; }
-    lines.push('GOOGLE_CLIENT_ID=' + state.clientId);
-  }
-  if(state.gemini) lines.push('GEMINI_API_KEY=' + state.gemini);
-  $('finalText').value = lines.join('\n');
-  $('copyMsg').innerHTML = state.mode === 'shared'
-    ? '공유 모드 2줄이 완성되었습니다 (GOOGLE_CLIENT_ID 줄 없음). 전체 복사 후 빌더에 붙여넣어 주세요.'
-    : '포크 모드가 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.';
+  buildFinalText();
 });
 
 $('copyBtn').addEventListener('click', async function(){
   var txt = $('finalText').value;
   if(!txt){ $('copyMsg').innerHTML = '<span class="err">먼저 [마지막 텍스트 만들기]를 눌러 주세요.</span>'; return; }
-  try{ await navigator.clipboard.writeText(txt); $('copyMsg').innerHTML = '<span class="ok">✅ 복사되었습니다. 빌더 설정 탭 일괄 파싱 칸에 붙여넣고, 아래 [지우기]로 이 페이지에서 지워 주세요.</span>'; }
-  catch(e){
+  try{
+    await navigator.clipboard.writeText(txt);
+    $('copyMsg').innerHTML = '<span class="ok">✅ 복사되었습니다. 빌더 설정 탭 일괄 파싱 칸에 붙여넣고, 아래 [지우기]로 이 페이지에서 지워 주세요.</span>';
+  }catch(e){
     $('finalText').select(); document.execCommand('copy');
     $('copyMsg').innerHTML = '<span class="ok">✅ 복사를 시도했습니다. 빌더에 붙여넣고 아래 [지우기]로 지워 주세요.</span>';
   }
@@ -357,7 +390,9 @@ $('copyBtn').addEventListener('click', async function(){
 $('clearBtn').addEventListener('click', function(){
   state.pat=''; state.gemini=''; state.clientId=''; lastDeviceCode='';
   $('patInput').value=''; $('geminiInput').value=''; $('clientIdInput').value=''; $('finalText').value='';
-  $('patMsg').textContent=''; $('deviceMsg').textContent=''; $('deviceBox').style.display='none'; stopDevicePoll(); $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰을 지웠습니다. 페이지를 닫으면 나머지 정보도 사라집니다.</span>';
+  $('patMsg').textContent=''; $('deviceMsg').textContent=''; $('deviceBox').style.display='none';
+  stopDevicePoll();
+  $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰을 지웠습니다. 페이지를 닫으면 나머지 정보도 사라집니다.</span>';
 });
 </script>
 </body>
