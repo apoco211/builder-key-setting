@@ -1,8 +1,9 @@
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>자동세팅앱 v1.3</title>
+<title>builder-key-setting v1.3.1</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 *{box-sizing:border-box} html,body{overflow-x:hidden;max-width:100vw} body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#f6f7f9;color:#111;padding:14px}
@@ -25,7 +26,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.3 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.3.1 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디로 로그인 → PAT 확인 → Gemini 선택 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -195,7 +196,7 @@ $('requestBtn').addEventListener('click', async function(){
 var devicePollTimer=null;
 function stopDevicePoll(){ if(devicePollTimer){ clearInterval(devicePollTimer); devicePollTimer=null; } }
 $('deviceStartBtn').addEventListener('click', async function(){
-  if(!GITHUB_OAUTH_CLIENT_ID || GITHUB_OAUTH_CLIENT_ID==='Ov23lidGkxxSo2EJkZAQ'){
+  if(!GITHUB_OAUTH_CLIENT_ID || GITHUB_OAUTH_CLIENT_ID==='YOUR_CLIENT_ID' || GITHUB_OAUTH_CLIENT_ID==='PUT_YOUR_CLIENT_ID_HERE'){
     $('deviceMsg').innerHTML='<span class="err">아직 OAuth App Client ID가 등록되지 않았습니다. 관리자가 깃허브에서 OAuth App을 만들고 Client ID를 세팅앱에 등록하면 자동 받기를 사용할 수 있습니다. 지금은 아래 수동 PAT로 진행해 주세요.</span>';
     return;
   }
