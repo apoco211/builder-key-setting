@@ -1,12 +1,12 @@
 {
   "name": "builder-key-setting",
   "short_name": "builder-key-",
-  "description": "builder-key-setting - 🔑 #3b82f6 테마",
+  "description": "builder-key-setting - ✨ #10b981 테마",
   "start_url": "./index.html",
   "display": "standalone",
   "scope": "./",
   "background_color": "#ffffff",
-  "theme_color": "#3b82f6",
+  "theme_color": "#10b981",
   "icons": [
     {
       "src": "./icon-192.png",
