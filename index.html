@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting v1.4.6</title>
+<title>builder-key-setting v1.4.7</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -27,7 +27,7 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.4.6 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.4.7 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디로 로그인 → PAT 확인 → Gemini 선택 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -259,7 +259,8 @@ $('deviceStartBtn').addEventListener('click', async function(){
             var ud=await ur.json();
             state.patUser=ud.login||'';
             $('deviceMsg').innerHTML='<span class="ok">✅ 깃허브 연결 완료: @'+state.patUser+' (승인하신 분의 계정에 저장소가 만들어집니다)</span>';
-            $('devicePollMsg').innerHTML='<span class="ok">✅ 완료되었습니다. 5단계에서 마지막 텍스트 만들기를 눌러 주세요.</span>';
+            $('devicePollMsg').innerHTML='<span class="ok">✅ 완료되었습니다. 5단계에 마지막 텍스트가 자동으로 만들어졌습니다. [전체 복사]를 눌러 주세요.</span>';
+            buildFinalText();
           }catch(e){ $('deviceMsg').innerHTML='<span class="ok">✅ 토큰을 자동으로 받았습니다.</span>'; }
           return;
         }
@@ -283,12 +284,31 @@ $('patCheckBtn').addEventListener('click', async function(){
     if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패했습니다: ' + res.status + '</span>'; return; }
     var data = await res.json();
     state.pat = pat; state.patUser = data.login || '';
-    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + '</span>';
+    $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + '</span>'; buildFinalText();
   }catch(e){
     $('patMsg').innerHTML = '<span class="err">확인 중 오류가 발생했습니다: ' + e.message + '</span>';
   }
 });
 
+
+function buildFinalText(){
+  var pat2 = ($('patInput').value||'').trim();
+  if(pat2) state.pat = pat2;
+  var gemini2 = $('geminiSkip').checked ? '' : ($('geminiInput').value||'').trim();
+  state.gemini = gemini2;
+  var clientId2 = ($('clientIdInput').value||'').trim();
+  state.clientId = clientId2;
+  if(!state.pat){ $('copyMsg').innerHTML = '<span class="err">아직 깃허브 토큰이 없습니다. 2단계에 [깃허브 연결 완료]라고 떠 있는지 확인해 주세요.</span>'; $('finalText').value=''; return false; }
+  var lines = ['GITHUB_PAT=' + state.pat];
+  if(state.mode === 'fork'){
+    if(!state.clientId){ $('copyMsg').innerHTML = '<span class="err">포크 모드에서는 개인 클라이언트 ID가 필요합니다.</span>'; return false; }
+    lines.push('GOOGLE_CLIENT_ID=' + state.clientId);
+  }
+  if(state.gemini) lines.push('GEMINI_API_KEY=' + state.gemini);
+  $('finalText').value = lines.join('\n');
+  $('copyMsg').innerHTML = state.mode === 'shared' ? '공유 모드 2줄이 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.' : '포크 모드가 완성되었습니다. 전체 복사 후 빌더에 붙여넣어 주세요.';
+  return true;
+}
 $('buildBtn').addEventListener('click', async function(){
   var pat = ($('patInput').value||'').trim();
   if(pat) state.pat = pat;
