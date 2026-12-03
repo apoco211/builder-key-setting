@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting</title>
+<title>builder-key-setting v1.6.1</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -24,18 +24,10 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 .badge{display:inline-block;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .hidden{display:none!important}
 </style>
-<link rel="manifest" href="./manifest.json?v=1.6.0-1796328635575">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.0-1796328635575">
-<meta name="theme-color" content="#4e7a27">
-<meta name="apple-mobile-web-app-title" content="builder-key-setting">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.0-1796328635575">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.0-1796328635575">
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.6.0 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.6.1 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디(빌더 로그인용) → 깃허브 PAT 확인 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -72,12 +64,12 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <div class="card">
 <h2>2단계 · GitHub PAT 만들기 및 확인</h2>
 <div class="hint" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;line-height:1.8">
-<b>진행 순서 (가장 빠르고 확실합니다)</b><br><span style="color:#dc2626">⚠️ 이 토큰은 저장소를 삭제할 수 있는 권한을 포함합니다. 다른 사람과 공유하지 마세요. 삭제는 빌더에서 다시 한 번 확인한 후에 진행됩니다.</span><br>
+<b>진행 순서 (가장 빠르고 확실합니다)</b><br><span style="color:#dc2626">⚠️ 이 토큰에는 저장소 삭제(<code>delete_repo</code>) 및 GitHub Actions 워크플로(<code>workflow</code>, APK 빌드 등) 접근 권한이 포함됩니다. 다른 사람과 공유하지 마세요. 삭제는 빌더에서 다시 한 번 확인한 후에 진행됩니다.</span><br>
 1. 아래 <b>🔑 GitHub PAT 만들기</b>를 눌러 새 탭을 엽니다 (<b>본인 깃허브 계정</b>으로 로그인).<br>
-2. <b>repo</b>와 <b>delete_repo</b>가 체크되어 있는지 확인하고 <b>Generate token</b>을 누릅니다.<br>
+2. <b>repo</b>, <b>delete_repo</b>, <b>workflow</b>가 체크되어 있는지 확인하고 <b>Generate token</b>을 누릅니다.<br>
 3. 생성된 토큰(<code>ghp_...</code>)을 복사해 아래 입력칸에 붙여넣고 <b>PAT 확인</b>을 누릅니다.
 </div>
-<a href="https://github.com/settings/tokens/new?scopes=repo,delete_repo&description=builder-a4u" target="_blank" rel="noopener"><button type="button" class="btn btn-green">🔑 GitHub PAT 만들기 (repo + delete_repo 미리 체크됨)</button></a>
+<a href="https://github.com/settings/tokens/new?scopes=repo,delete_repo,workflow&description=builder-a4u" target="_blank" rel="noopener"><button type="button" class="btn btn-green">🔑 GitHub PAT 만들기 (repo + delete_repo + workflow 미리 체크됨)</button></a>
 <label>GitHub PAT 붙여넣기</label>
 <input id="patInput" type="password" placeholder="ghp_..." autocomplete="off">
 <button class="btn btn-dark" id="patCheckBtn" type="button">PAT 확인 (브라우저에서 직접 검증)</button>
@@ -261,7 +253,7 @@ $('patCheckBtn').addEventListener('click', async function(){
   try{
     var res = await fetch('https://api.github.com/user', { headers:{ 'Authorization':'Bearer ' + pat, 'Accept':'application/vnd.github+json' } });
     if(res.status === 401){ $('patMsg').innerHTML = '<span class="err">❌ PAT가 만료되었거나 유효하지 않습니다 (401) — 새로 발급해 주세요.</span>'; return; }
-    if(res.status === 403){ $('patMsg').innerHTML = '<span class="err">❌ PAT 권한이 부족합니다 (403) — repo와 delete_repo를 모두 선택하고 재발급해 주세요.</span>'; return; }
+    if(res.status === 403){ $('patMsg').innerHTML = '<span class="err">❌ PAT 권한이 부족합니다 (403) — repo, delete_repo, workflow를 모두 선택하고 재발급해 주세요.</span>'; return; }
     if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패했습니다: ' + res.status + '</span>'; return; }
     var data = await res.json();
     state.pat = pat; state.patUser = data.login || '';
@@ -294,6 +286,5 @@ $('clearBtn').addEventListener('click', function(){
   $('patMsg').textContent=''; $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰을 지웠습니다. 페이지를 닫으면 나머지 정보도 사라집니다.</span>';
 });
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
 </body>
 </html>
