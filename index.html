@@ -24,18 +24,18 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 .badge{display:inline-block;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .hidden{display:none!important}
 </style>
-<link rel="manifest" href="./manifest.json?v=1.6.1-1796354805331">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.1-1796354805331">
+<link rel="manifest" href="./manifest.json?v=1.6.2-1796354805331">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.2-1796354805331">
 <meta name="theme-color" content="#10b981">
 <meta name="apple-mobile-web-app-title" content="builder-key-setting">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.1-1796354805331">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.1-1796354805331">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.2-1796354805331">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.2-1796354805331">
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.6.1 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.6.2 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디(빌더 로그인용) → 깃허브 PAT 확인 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -43,6 +43,30 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <label><input type="radio" name="mode" value="shared" checked> 공유 주소로 사용합니다 (기본) — GOOGLE_CLIENT_ID 만들기는 건너뛰고, 마지막 텍스트 2줄이 만들어집니다</label>
 <label><input type="radio" name="mode" value="fork"> 포크해서 본인 주소로 사용합니다 — 본인 클라이언트 ID 만들기 단계가 표시되고, 마지막 텍스트 3줄이 만들어집니다</label>
 <div class="hint" id="modeHint">공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인합니다.</div>
+</div>
+
+<div class="card hidden" id="clientCard">
+<h2>0.5단계 · 개인 클라이언트 ID 만들기 (포크 모드 · 스마트폰 안내)</h2>
+<div class="hint" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;line-height:1.8">
+<b>스마트폰에서 만드는 순서 (약 3분)</b><br>
+<span class="small">※ 화면이 좁아 버튼이 안 보이면 브라우저 메뉴(⋮)에서 <b>데스크톱 사이트</b>를 켜주세요.</span><br>
+1. 아래 <b>Google Cloud 콘솔 열기</b>를 눌러 본인 구글 계정으로 로그인합니다.<br>
+2. 상단 <b>프로젝트 선택 → 새 프로젝트</b>를 만듭니다.<br>
+3. 왼쪽 위 <b>☰ 메뉴 → API 및 서비스 → OAuth 동의 화면</b>에서 시작하기를 누르고, 앱 이름·이메일 입력 후 대상은 <b>외부</b>를 선택합니다. (<b>대상</b> 메뉴에서 테스트 사용자에 <b>본인 이메일</b>을 꼭 추가하세요)<br>
+4. 다시 <b>☰ 메뉴 → 사용자 인증 정보 → + 만들기 → OAuth 클라이언트 ID</b>를 누르고 유형은 <b>웹 애플리케이션</b>을 고릅니다.<br>
+5. <b>승인된 JavaScript 원본</b> 칸에 아래 주소를 복사해 붙여넣고 만들기를 누릅니다.<br>
+6. 화면에 뜬 <b>...apps.googleusercontent.com</b> 주소를 복사해 맨 아래 칸에 붙여넣으세요.
+</div>
+<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener"><button type="button" class="btn btn-dark" style="margin-top:8px">Google Cloud 콘솔 열기</button></a>
+<label>내 깃허브 아이디 (원본 주소 자동 생성용)</label>
+<div class="row">
+<input id="ghUserForOrigin" placeholder="예: honggildong" autocomplete="off">
+<button type="button" class="btn-gray" id="copyOriginBtn" style="flex:0 0 115px">원본 주소 복사</button>
+</div>
+<div class="hint" id="originPreview">복사될 주소: <b>https://본인아이디.github.io</b> (뒤에 / 붙이지 않음)</div>
+<label>발급받은 GOOGLE_CLIENT_ID 붙여넣기</label>
+<input id="clientIdInput" placeholder="...apps.googleusercontent.com" autocomplete="off">
+<div class="hint">승인된 JavaScript 원본에는 origin 주소만 입력하며, 뒤 경로(/저장소명)는 넣지 않습니다.</div>
 </div>
 
 <div class="card">
@@ -82,15 +106,6 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <input id="patInput" type="password" placeholder="ghp_..." autocomplete="off">
 <button class="btn btn-dark" id="patCheckBtn" type="button">PAT 확인 (브라우저에서 직접 검증)</button>
 <div class="hint" id="patMsg"></div>
-</div>
-
-<div class="card hidden" id="clientCard">
-<h2>3단계 · 개인 클라이언트 ID (포크 모드만)</h2>
-<div class="hint">본인 주소로 사용할 때만 만듭니다. 공유 모드에서는 이 단계를 건너뜁니다.</div>
-<a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud 콘솔에서 클라이언트 ID 만들기</a>
-<label>GOOGLE_CLIENT_ID</label>
-<input id="clientIdInput" placeholder="...apps.googleusercontent.com" autocomplete="off">
-<div class="hint">승인된 JavaScript 원본에 본인 주소(origin만, 경로 제외)를 입력해 주세요.</div>
 </div>
 
 <div class="card">
@@ -140,9 +155,38 @@ function setMode(){
   $('clientCard').classList.toggle('hidden', m !== 'fork');
   $('modeHint').textContent = m === 'shared'
     ? '공유 모드: apoco211.github.io 주소에서 이미 있는 공유 아이디로 로그인합니다.'
-    : '포크 모드: 본인 주소에서 사용할 때만 본인 클라이언트 ID를 만듭니다.';
+    : '포크 모드: 바로 아래 [0.5단계 · 개인 클라이언트 ID 만들기] 안내를 따라 진행해 주세요.';
 }
 document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener('change', setMode); });
+
+function updateOriginPreview(){
+  var u = ($('ghUserForOrigin').value || '').trim().replace(/^@/, '');
+  var origin = u ? ('https://' + u + '.github.io') : '';
+  $('originPreview').innerHTML = origin
+    ? '복사될 주소: <b>' + origin + '</b> (뒤에 / 붙이지 않음)'
+    : '복사될 주소: <b>https://본인아이디.github.io</b> (뒤에 / 붙이지 않음)';
+  return origin;
+}
+if($('ghUserForOrigin')) $('ghUserForOrigin').addEventListener('input', updateOriginPreview);
+if($('copyOriginBtn')) $('copyOriginBtn').addEventListener('click', async function(){
+  var origin = updateOriginPreview();
+  if(!origin){
+    $('originPreview').innerHTML = '<span class="err">먼저 위 칸에 본인의 깃허브 아이디를 입력해 주세요.</span>';
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(origin);
+    $('originPreview').innerHTML = '<span class="ok">✅ 복사됨: ' + origin + ' — Google Cloud 콘솔의 [승인된 JavaScript 원본]에 붙여넣으세요.</span>';
+  }catch(e){
+    var ta = document.createElement('textarea');
+    ta.value = origin;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    $('originPreview').innerHTML = '<span class="ok">✅ 복사됨: ' + origin + ' — Google Cloud 콘솔의 [승인된 JavaScript 원본]에 붙여넣으세요.</span>';
+  }
+});
 
 function onGoogleCredential(res){
   try{
@@ -265,6 +309,10 @@ $('patCheckBtn').addEventListener('click', async function(){
     if(!res.ok){ $('patMsg').innerHTML = '<span class="err">GitHub 확인 실패했습니다: ' + res.status + '</span>'; return; }
     var data = await res.json();
     state.pat = pat; state.patUser = data.login || '';
+    if(state.patUser && $('ghUserForOrigin') && !$('ghUserForOrigin').value.trim()){
+      $('ghUserForOrigin').value = state.patUser;
+      updateOriginPreview();
+    }
     $('patMsg').innerHTML = '<span class="ok">✅ PAT 확인 완료: @' + state.patUser + ' — 5단계 텍스트가 생성되었습니다.</span>';
     buildFinalText();
   }catch(e){
