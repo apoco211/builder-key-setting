@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>builder-key-setting v1.6.1</title>
+<title>builder-key-setting</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -24,6 +24,14 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 .badge{display:inline-block;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .hidden{display:none!important}
 </style>
+<link rel="manifest" href="./manifest.json?v=1.6.1-1796354805331">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.1-1796354805331">
+<meta name="theme-color" content="#10b981">
+<meta name="apple-mobile-web-app-title" content="builder-key-setting">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.1-1796354805331">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.1-1796354805331">
 </head>
 <body>
 <div class="wrap">
@@ -286,5 +294,6 @@ $('clearBtn').addEventListener('click', function(){
   $('patMsg').textContent=''; $('copyMsg').innerHTML='<span class="ok">✅ 세팅앱에서 토큰을 지웠습니다. 페이지를 닫으면 나머지 정보도 사라집니다.</span>';
 });
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'))}</script>
 </body>
 </html>
