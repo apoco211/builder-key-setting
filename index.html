@@ -24,18 +24,18 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 .badge{display:inline-block;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .hidden{display:none!important}
 </style>
-<link rel="manifest" href="./manifest.json?v=1.6.2-1796354805331">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.2-1796354805331">
+<link rel="manifest" href="./manifest.json?v=1.6.3">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.6.3">
 <meta name="theme-color" content="#10b981">
 <meta name="apple-mobile-web-app-title" content="builder-key-setting">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.2-1796354805331">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.2-1796354805331">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.6.3">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=1.6.3">
 </head>
 <body>
 <div class="wrap">
-<h1>자동세팅앱 v1.6.2 <span class="badge">P1</span></h1>
+<h1>자동세팅앱 v1.6.3 <span class="badge">P1</span></h1>
 <div class="sub">공유 아이디(빌더 로그인용) → 깃허브 PAT 확인 → 마지막 정리 텍스트 복사.<br>토큰은 이 기기의 브라우저 안에서만 확인하고, URL·시트·카카오톡으로 보내지 않습니다. 이 페이지에 저장하지 않습니다. 페이지를 닫으면 사라집니다.</div>
 
 <div class="card">
@@ -81,6 +81,9 @@ button{border:0;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:
 <input id="nameInput" placeholder="홍길동">
 <label>연락처 (가입 요청에만, 평소 목록에 안 뜸)</label>
 <input id="contactInput" placeholder="010-0000-0000" autocomplete="tel">
+<label>어떻게 알게 됐어요? / 신청 사유 (직접 적어주세요)</label>
+<input id="messageInput" placeholder="예: 원데이세미나 1기" autocomplete="off">
+<div class="small">직접 적어주세요. 예: 원데이세미나 1기. 이 내용은 관리자 상세에서만 보여요. 비워두면 사유 없음으로 뜹니다.</div>
 <div class="small">가입 요청은 자동으로 전송됩니다. 주소를 직접 입력하지 않아도 됩니다.</div>
 <button class="btn btn-dark" id="requestBtn">가입 요청 보내기</button>
 <div class="hint" id="requestMsg"></div>
@@ -256,13 +259,14 @@ $('requestBtn').addEventListener('click', async function(){
   var email = ($('emailInput').value||'').trim().toLowerCase();
   var name = ($('nameInput').value||'').trim();
   var contact = ($('contactInput').value||'').trim();
+  var message = ($('messageInput') ? ($('messageInput').value||'').trim() : '');
   var url = SCRIPT_URL;
   if(!email){ $('requestMsg').innerHTML = '<span class="err">이메일을 먼저 입력해 주세요.</span>'; return; }
   state.email = email; state.name = name;
   if(!url){ $('requestMsg').innerHTML = '가입 요청 주소를 찾을 수 없어 가입 요청을 건너뜁니다. PAT 단계로 진행해 주세요.'; return; }
   $('requestMsg').textContent = '가입 요청을 보내는 중입니다...';
   try{
-    var res = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'request', email:email, name:name, contact:contact }) });
+    var res = await fetch(url, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'request', email:email, name:name, contact:contact, message:message }) });
     var txt = await res.text();
     $('requestMsg').innerHTML = '<span class="ok">✅ 가입 요청을 보냈습니다. 관리자가 승인하면 빌더에서 들어갈 수 있습니다.</span><div class="small">' + txt.slice(0,120) + '</div>';
   }catch(e){
